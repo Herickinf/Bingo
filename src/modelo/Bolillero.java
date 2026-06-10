@@ -2,9 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package Negocion;
+package modelo;
 
 import java.util.Random;
+
+import bitwiseImp.Bitwise;
 
 /**
  *
@@ -51,12 +53,21 @@ public class Bolillero {
     public int calcularNumBits(int ele){
         return ((ele-1)%32)+1;
     } 
-      public boolean pertenece(int ele){
-            int numeroBitwise= calcularNumBitw(ele);
-            int numeroDeBits= calcularNumBits(ele);
-            return (bol[numeroBitwise].GetBit(numeroDeBits)==1);
+    public boolean pertenece(int ele){
+        int numeroBitwise= calcularNumBitw(ele);
+        int numeroDeBits= calcularNumBits(ele);
+         return (bol[numeroBitwise].GetBit(numeroDeBits)==1);
             
     }
+
+    public int getCant() {
+        return cant;
+    }
+
+    public void reiniciar() {
+    cant = 0;
+}
+
     public static void main(String[] args) {
         Bolillero a= new Bolillero();
         for (int i = 0; i < 10; i++) {

@@ -4,6 +4,8 @@
  */
 package Negocion;
 
+import bitwiseImp.Bitwise;
+
 /**
  *
  * @author Heriberto Coronado

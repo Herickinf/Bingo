@@ -1,6 +1,9 @@
-package Negocion;
+package modelo;
 
 import java.util.Random;
+
+import bitwiseImp.Bitwise;
+import bitwiseImp.BitwiseCarton;
 
 public class Carton {
 

@@ -54,21 +54,23 @@ public class Bingod extends javax.swing.JFrame {
     private void mostrarCarton() {
 
         for (int f = 0; f < 4; f++) {
-
             for (int c = 0; c < 5; c++) {
 
                 int pos = f * 5 + c;
 
                 btnCarton[f][c].setText(
-                    String.valueOf(
-                        viewModel.getNumeroCarton(pos)
-                    )
+                    String.valueOf(viewModel.getNumeroCarton(pos))
                 );
 
                 btnCarton[f][c].setBackground(Color.WHITE);
                 btnCarton[f][c].setForeground(Color.BLACK);
+                btnCarton[f][c].setOpaque(true);
+                btnCarton[f][c].setContentAreaFilled(true);
             }
         }
+
+        jPanel2.revalidate();
+        jPanel2.repaint();
     }
             
    private int contarMarcados() {
@@ -140,6 +142,11 @@ public class Bingod extends javax.swing.JFrame {
         jButton21.setBounds(110, 290, 120, 30);
 
         jButton22.setText("juego nuevo");
+        jButton22.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton22ActionPerformed(evt);
+            }
+        });
         jPanel3.add(jButton22);
         jButton22.setBounds(110, 340, 110, 23);
 
@@ -283,6 +290,23 @@ public class Bingod extends javax.swing.JFrame {
                 new Bingod().setVisible(true);
             }
         });
+    }
+
+    private void jButton22ActionPerformed(java.awt.event.ActionEvent evt) {
+
+        viewModel.nuevoJuego();
+
+        mostrarCarton();
+
+        jPanel1.removeAll();
+        jPanel1.revalidate();
+        jPanel1.repaint();
+
+        jLabel2.setText("Bol");
+        jLabel5.setText("");
+        jLabel6.setText("");
+
+        jButton21.setEnabled(true);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

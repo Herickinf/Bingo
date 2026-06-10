@@ -51,22 +51,29 @@ public class Bingod extends javax.swing.JFrame {
         }
        jPanel2.revalidate();
     }
-     private void mostrarCarton() {
-        int[] nums = bingo.Carton[0].numero;
+
+    private void mostrarCarton() {
+
+        Carton carton = bingo.Carton[0];
+
         for (int f = 0; f < 4; f++) {
+
             for (int c = 0; c < 5; c++) {
-                btnCarton[f][c].setText(String.valueOf(nums[f * 5 + c]));
+
+                int pos = f * 5 + c;
+
+                btnCarton[f][c].setText(
+                        String.valueOf(carton.getNumero(pos))
+                );
+
                 btnCarton[f][c].setBackground(Color.WHITE);
                 btnCarton[f][c].setForeground(Color.BLACK);
             }
         }
     }
-        
-     private int contarMarcados() {
-        int cnt = 0;
-        for (int i = 1; i <= 20; i++)
-            if (bingo.Carton[0].marca.GetBit(i) == 1) cnt++;
-        return cnt;
+            
+   private int contarMarcados() {
+        return bingo.Carton[0].cantidadMarcados();
     }
      
      
@@ -193,11 +200,11 @@ public class Bingod extends javax.swing.JFrame {
         bingo.Carton[0].marcar(num);
 
         // 3) Actualizar visual del cartón — celda verde si marcada
-        int[] nums = bingo.Carton[0].numero;
+        Carton carton = bingo.Carton[0];
         for (int f = 0; f < 4; f++) {
             for (int c = 0; c < 5; c++) {
                 int pos = f * 5 + c;
-                if (bingo.Carton[0].marca.GetBit(pos + 1) == 1) {
+                if (carton.estaMarcado(pos)){
                    /* btnCarton[f][c].setBackground(new Color(29, 158, 117));
                     btnCarton[f][c].setForeground(Color.WHITE);*/
                     btnCarton[f][c].setOpaque(true);
@@ -220,7 +227,7 @@ public class Bingod extends javax.swing.JFrame {
         pill.setOpaque(true);
         pill.setBorder(BorderFactory.createEmptyBorder(2, 6, 2, 6));
         // Verde si cayó en el cartón, morado si no
-        if (indexOf(nums, num) >= 0) {
+        if (carton.contiene(num)) {
             pill.setBackground(new Color(29, 158, 117));
             pill.setForeground(Color.WHITE);
         } else {

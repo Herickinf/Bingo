@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package Negocion;
+package Vista;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -15,21 +15,20 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
-/**
- *
- * @author Heriberto Coronado
- */
+import Negocion.Bingo;
+import modelo.Carton;
+
 public class Bingod extends javax.swing.JFrame {
 
     /**
      * Creates new form Bingod
      */
-    private Bingo bingo;
+    private BingodViewModel viewModel;
+
     private JButton[][] btnCarton = new JButton[4][5];
     public Bingod() {
         initComponents();
-        bingo = new Bingo(1);
-        bingo.Carton[0].generarNumeros();
+        viewModel = new BingodViewModel();
         inicializarBotonesCarton();
         mostrarCarton();
         jPanel1.setLayout(new FlowLayout());
@@ -51,22 +50,31 @@ public class Bingod extends javax.swing.JFrame {
         }
        jPanel2.revalidate();
     }
-     private void mostrarCarton() {
-        int[] nums = bingo.Carton[0].numero;
+
+    private void mostrarCarton() {
+
         for (int f = 0; f < 4; f++) {
             for (int c = 0; c < 5; c++) {
-                btnCarton[f][c].setText(String.valueOf(nums[f * 5 + c]));
+
+                int pos = f * 5 + c;
+
+                btnCarton[f][c].setText(
+                    String.valueOf(viewModel.getNumeroCarton(pos))
+                );
+
                 btnCarton[f][c].setBackground(Color.WHITE);
                 btnCarton[f][c].setForeground(Color.BLACK);
+                btnCarton[f][c].setOpaque(true);
+                btnCarton[f][c].setContentAreaFilled(true);
             }
         }
+
+        jPanel2.revalidate();
+        jPanel2.repaint();
     }
-        
-     private int contarMarcados() {
-        int cnt = 0;
-        for (int i = 1; i <= 20; i++)
-            if (bingo.Carton[0].marca.GetBit(i) == 1) cnt++;
-        return cnt;
+            
+   private int contarMarcados() {
+        return viewModel.getCantidadMarcados();
     }
      
      
@@ -134,6 +142,11 @@ public class Bingod extends javax.swing.JFrame {
         jButton21.setBounds(110, 290, 120, 30);
 
         jButton22.setText("juego nuevo");
+        jButton22.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton22ActionPerformed(evt);
+            }
+        });
         jPanel3.add(jButton22);
         jButton22.setBounds(110, 340, 110, 23);
 
@@ -177,8 +190,7 @@ public class Bingod extends javax.swing.JFrame {
 
     private void jButton21ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton21ActionPerformed
         // TODO add your handling code here:
-        int num = bingo.Bolillero.sorteo();
-
+        int num = viewModel.sacarBolilla();
         if (num == -1) {
             jPanel1.setToolTipText("Se agotaron los 64 bolillos");
             jButton21.setEnabled(false);
@@ -190,14 +202,14 @@ public class Bingod extends javax.swing.JFrame {
         //jLabel2.setForeground(new Color(83, 74, 183));
 
         // 2) Marcar en la lógica (tu clase Carton)
-        bingo.Carton[0].marcar(num);
+        viewModel.marcarBolilla(num);
 
         // 3) Actualizar visual del cartón — celda verde si marcada
-        int[] nums = bingo.Carton[0].numero;
+
         for (int f = 0; f < 4; f++) {
             for (int c = 0; c < 5; c++) {
                 int pos = f * 5 + c;
-                if (bingo.Carton[0].marca.GetBit(pos + 1) == 1) {
+                if(viewModel.estaMarcado(pos)){
                    /* btnCarton[f][c].setBackground(new Color(29, 158, 117));
                     btnCarton[f][c].setForeground(Color.WHITE);*/
                     btnCarton[f][c].setOpaque(true);
@@ -212,7 +224,10 @@ public class Bingod extends javax.swing.JFrame {
 
         // 4) Contar marcados y actualizar labels
         int marcados = contarMarcados();
-        jLabel5.setText(bingo.Bolillero.cant + " / 70 bolillos");
+        jLabel5.setText(
+            viewModel.getCantidadBolillasCantadas()
+            + " / 70 bolillos"
+        );
         jLabel6.setText(marcados + " / 20 marcados");
 
         // 5) Agregar pill al historial
@@ -220,7 +235,7 @@ public class Bingod extends javax.swing.JFrame {
         pill.setOpaque(true);
         pill.setBorder(BorderFactory.createEmptyBorder(2, 6, 2, 6));
         // Verde si cayó en el cartón, morado si no
-        if (indexOf(nums, num) >= 0) {
+       if(viewModel.contieneNumero(num)) {
             pill.setBackground(new Color(29, 158, 117));
             pill.setForeground(Color.WHITE);
         } else {
@@ -232,10 +247,12 @@ public class Bingod extends javax.swing.JFrame {
         jPanel1.repaint();
 
         // 6) Verificar ganador (tu método esGanador())
-        if (bingo.Carton[0].esGanador()) {
+        if(viewModel.esGanador()) {
              JOptionPane.showMessageDialog(
         this,
-        "¡🎉 ¡BINGO! Ganaste en " + bingo.Bolillero.cant + " bolillos");
+        "¡🎉 ¡BINGO! Ganaste en "
+        + viewModel.getCantidadBolillasCantadas()
+        + " bolillos");
             jButton21.setEnabled(false);
         }
     }//GEN-LAST:event_jButton21ActionPerformed
@@ -273,6 +290,23 @@ public class Bingod extends javax.swing.JFrame {
                 new Bingod().setVisible(true);
             }
         });
+    }
+
+    private void jButton22ActionPerformed(java.awt.event.ActionEvent evt) {
+
+        viewModel.nuevoJuego();
+
+        mostrarCarton();
+
+        jPanel1.removeAll();
+        jPanel1.revalidate();
+        jPanel1.repaint();
+
+        jLabel2.setText("Bol");
+        jLabel5.setText("");
+        jLabel6.setText("");
+
+        jButton21.setEnabled(true);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

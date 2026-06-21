@@ -1,0 +1,23 @@
+# Java
+*.class
+
+# Directorio de compilación
+build/
+dist/
+out/
+target/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# Logs
+*.log
+.vs/slnx.sqlite
+.vs/VSWorkspaceState.json
+.vs/Bingo/FileContentIndex/59e65699-c749-45b3-af77-d74989bb2fcd.vsidx
+.vs/Bingo/v17/.wsuo
+.vs/Bingo/v17/DocumentLayout.backup.json
+.vs/Bingo/v17/DocumentLayout.json
